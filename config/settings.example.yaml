@@ -1,0 +1,76 @@
+settings:
+  base_currency: INR
+  workbook_output: portfolio.xlsx
+  default_fx_source: manual
+
+# ── Target allocation — must sum to 1.0 ───────────────────────────────────
+# Adjust these to match your personal investment policy.
+target_allocation:
+  IndiaEquity:      0.40
+  DirectEquity:     0.10
+  EmployerStock:    0.20
+  USEquity:         0.05
+  Debt:             0.05
+  Gold:             0.05
+  RetirementEquity: 0.05
+  RetirementDebt:   0.10
+  Cash:             0.00
+
+# ── Concentration alert thresholds ────────────────────────────────────────
+concentration_alerts:
+  employer_stock_max: 0.10    # Warn if employer stock > 10% of total
+  single_fund_max:    0.20    # Warn if any one fund > 20% of investable
+
+# ── Tax rules ─────────────────────────────────────────────────────────────
+# Indian resident tax rules (post-Budget 2024, effective 23-Jul-2024)
+tax_rules:
+  equity_stcg_months:    12
+  us_equity_stcg_months: 24
+  ltcg_exemption_inr:    125000
+  india_equity_ltcg_rate: 0.125
+  india_equity_stcg_rate: 0.20
+  us_equity_ltcg_rate:    0.125
+  us_equity_stcg_rate:    0.30
+
+# ── Telegram delivery ─────────────────────────────────────────────────────
+# Get your bot token from @BotFather on Telegram.
+# Get chat_id by messaging your bot and calling:
+#   https://api.telegram.org/bot<TOKEN>/getUpdates
+telegram:
+  bot_token: ""             # set PORTFOLIO_BOT_TOKEN env var instead
+  chat_id:   "YOUR_CHAT_ID"
+
+# ── ESPP plan details ──────────────────────────────────────────────────────
+# Used for cost-basis and perquisite tax calculations.
+espp:
+  security_id:     EMPLOYER_STOCK
+  account_id:      ESPP_BROKER_01
+  discount_rate:   0.15
+  purchase_dates:
+    - "2024-02-01"
+    - "2024-08-01"
+
+# ── FX rates for USD → INR conversion ────────────────────────────────────
+# Add an entry for each RSU vest date and ESPP purchase date.
+# Historical RBI reference rates: https://www.rbi.org.in/Scripts/ReferenceRateArchive.aspx
+fx_rates:
+  "2024-01-15": 83.10
+  "2024-02-01": 83.25
+
+# ── Retirement auto-fill (cron) ──────────────────────────────────────
+# Used by scripts/retirement_cron.py to append monthly EPF/NPS rows.
+retirement_auto_fill:
+  valid_until: "2027-03-31"
+  epf:
+    monthly_employee: 0       # your monthly EPF contribution
+    monthly_employer: 0       # employer's monthly EPF contribution
+  nps:
+    monthly_employee: 0       # your monthly NPS contribution
+    monthly_employer: 0
+    scheme_id: ""             # your NPS scheme ID
+
+# ── Manual prices for employer stock ──────────────────────────────────
+manual_prices:
+  EMPLOYER_STOCK:
+    price_usd:  0             # current stock price in USD
+    fx_inr:     0             # today's USD/INR rate

@@ -1,0 +1,63 @@
+accounts:
+  - id: MF_CAMS_01
+    name: "Mutual Funds - CAMS"
+    type: MutualFund
+    institution: CAMS
+    owner: self
+    country: IN
+    currency: INR
+    liquidity: Liquid
+
+  - id: MF_KFIN_01
+    name: "Mutual Funds - KFintech"
+    type: MutualFund
+    institution: KFintech
+    owner: self
+    country: IN
+    currency: INR
+    liquidity: Liquid
+
+  - id: RSU_BROKER_01
+    name: "RSU - Your Broker"
+    type: RSU
+    institution: YourBroker
+    owner: self
+    country: US
+    currency: USD
+    liquidity: Liquid
+
+  - id: ESPP_BROKER_01
+    name: "ESPP - Your Broker"
+    type: ESPP
+    institution: YourBroker
+    owner: self
+    country: US
+    currency: USD
+    liquidity: Liquid
+
+  - id: EPF_MAIN
+    name: "EPF - EPFO"
+    type: EPF
+    institution: EPFO
+    owner: self
+    country: IN
+    currency: INR
+    liquidity: Retirement
+
+  - id: NPS_TIER1
+    name: "NPS - Tier 1"
+    type: NPS
+    institution: NPS
+    owner: self
+    country: IN
+    currency: INR
+    liquidity: Retirement
+
+  - id: KITE_01
+    name: "Direct Equity - Zerodha"
+    type: DirectEquity
+    institution: Zerodha
+    owner: self
+    country: IN
+    currency: INR
+    liquidity: Liquid

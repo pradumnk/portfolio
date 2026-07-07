@@ -1,0 +1,55 @@
+securities:
+  # ── Retirement synthetic buckets ─────────────────────────────────────────
+  - id: EPF_CORPUS
+    name: "EPF Corpus"
+    type: SyntheticRetirement
+    asset_class: RetirementDebt
+    sub_asset_class: ProvidentFund
+    geography: IN
+    employer_stock: false
+    liquidity: Retirement
+
+  - id: NPS_CORPUS
+    name: "NPS Corpus"
+    type: SyntheticRetirement
+    asset_class: RetirementEquity
+    sub_asset_class: NationalPensionSystem
+    geography: IN
+    employer_stock: false
+    liquidity: Retirement
+
+  # ── Mutual Funds ─────────────────────────────────────────────────────────
+  # name must match your CAS PDF exactly (used by NAV fetcher)
+  # isin from CAS PDF header line "ISIN :"
+  - id: EXAMPLE_FUND
+    name: "Your Fund Name - Direct Plan - Growth"
+    isin: INFxxxxxxxxx
+    type: MutualFund
+    asset_class: IndiaEquity        # IndiaEquity | Debt | USEquity
+    sub_asset_class: SmallCap       # SmallCap | LargeCap | Index | Open-Ended | ShortTermDebt
+    geography: IN
+    employer_stock: false
+    liquidity: Liquid
+    benchmark: NIFTY SMALLCAP 250
+
+  # ── Employer Stock (RSU + ESPP) ──────────────────────────────────────────
+  - id: EMPLOYER_STOCK
+    name: "Your Company - TICKER"
+    ticker: TICKER                  # Yahoo Finance ticker for auto price fetch
+    type: EmployerStock
+    asset_class: EmployerStock
+    sub_asset_class: EmployerStock
+    geography: US
+    employer_stock: true
+    liquidity: Liquid
+    espp_discount: 0.15             # your ESPP discount rate
+
+  # ── Gold ETFs ────────────────────────────────────────────────────────────
+  - id: GOLDBEES
+    name: "Nippon India ETF Gold BeES"
+    type: DirectEquity
+    asset_class: Gold
+    sub_asset_class: GoldETF
+    geography: IN
+    employer_stock: false
+    liquidity: Liquid

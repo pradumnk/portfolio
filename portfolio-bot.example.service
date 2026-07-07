@@ -1,0 +1,22 @@
+# portfolio-bot.service
+# Copy to: /etc/systemd/system/portfolio-bot.service
+# Enable:  sudo systemctl enable portfolio-bot
+# Start:   sudo systemctl start portfolio-bot
+# Logs:    journalctl -u portfolio-bot -f
+
+[Unit]
+Description=Portfolio Telegram Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/path/to/portfolio
+EnvironmentFile=/path/to/portfolio/.env
+ExecStart=/usr/bin/python3 bot/main.py
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
